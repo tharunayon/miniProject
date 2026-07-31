@@ -1,0 +1,20 @@
+Retrieval-Augmented Generation (RAG) Technical Fundamentals
+
+1. What is RAG?
+Retrieval-Augmented Generation (RAG) is an architectural pattern that combines an information retrieval system with a generative Large Language Model (LLM). Instead of relying solely on the LLM's internal parametric memory, RAG fetches relevant non-parametric external knowledge dynamically at query time.
+
+2. Document Chunking Strategies:
+- Fixed-size chunking: Splits text by character count or token count (e.g. 500 characters with 50 character overlap).
+- Recursive character splitting: Splits hierarchically by paragraphs (\n\n), sentences (\n), and words to preserve semantic coherence.
+- Chunk Overlap: Crucial for preventing loss of semantic context at boundary sentences.
+
+3. Embedding Models & Vector Spaces:
+An embedding model maps textual concepts into dense real-valued vectors (e.g., 384 or 1536 dimensions). Mathematically, semantically similar concepts are located close together in vector space.
+
+4. Similarity Metrics:
+- Cosine Similarity: Measures the cosine of the angle between two vectors. Formula: (A · B) / (||A|| * ||B||). Ranges from -1 to +1.
+- Dot Product: Fast similarity calculation when vectors are L2 normalized.
+- Euclidean Distance (L2): Measures geometric distance in vector space.
+
+5. Mitigating Hallucinations:
+By grounding the LLM's prompt in retrieved facts and instructing the model to reply "I don't know based on the provided context" when relevant context is missing, RAG significantly reduces factual hallucinations.

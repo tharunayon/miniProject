@@ -1,0 +1,13 @@
+Company Remote Work and Expense Policy
+
+1. Work Hours & Remote Policy:
+Employees may work remotely up to 3 days per week with manager approval. Core working hours are 10:00 AM to 4:00 PM EST. All team members must update their Slack status during active work hours.
+
+2. Equipment and Tech Allowance:
+Every full-time software engineer receives a annual home-office budget of $1,500. This covers ergonomic chairs, monitors, and standing desks. High-speed internet expenses are reimbursed up to $80 per month upon submitting receipt proof in Expensify.
+
+3. Learning and Education Stipend:
+The company provides $2,000 annually per employee for professional development, including technical certifications (AWS, GCP, Azure), AI conferences, and online courses (Coursera, Udemy). Expense requests must be submitted at least 14 days prior to event registration.
+
+4. Paid Time Off (PTO) and Parental Leave:
+Full-time employees receive 20 days of paid vacation per year, along with 10 company holidays. Primary caregivers are entitled to 16 weeks of fully paid parental leave, while secondary caregivers receive 8 weeks of paid leave after 6 months of continuous employment.

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explainable RAG Model - Interview Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-icon">⚡</div>
+                <div>
+                    <h1>RAG Engine Inspector</h1>
+                    <p class="subtitle">Retrieval-Augmented Generation • Technical Interview Demo</p>
+                </div>
+            </div>
+            <div class="status-pills">
+                <div class="pill"><span class="label">Docs Indexed:</span> <span id="stat-docs" class="val">0</span></div>
+                <div class="pill"><span class="label">Total Chunks:</span> <span id="stat-chunks" class="val">0</span></div>
+                <div class="pill"><span class="label">Vector Dim:</span> <span id="stat-dim" class="val">128</span></div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs-nav">
+            <button class="tab-btn active" data-tab="tab-query">🔍 Live Query & Inspector</button>
+            <button class="tab-btn" data-tab="tab-documents">📄 Document & Chunk Manager</button>
+            <button class="tab-btn" data-tab="tab-guide">💡 Interview Guide & Math</button>
+        </nav>
+
+        <!-- Tab 1: Live Query & Inspector -->
+        <main class="tab-content active" id="tab-query">
+            <div class="grid-2col">
+                <!-- Left Panel: Input & Query control -->
+                <div class="card glass-panel">
+                    <h2>1. User Query Input</h2>
+                    <div class="form-group">
+                        <label for="query-input">Ask a question grounded in indexed documents:</label>
+                        <input type="text" id="query-input" placeholder="e.g. What is the home office budget?" value="What is the home office budget?">
+                    </div>
+                    
+                    <div class="form-group row-group">
+                        <div>
+                            <label for="topk-slider">Top-K Chunks to Retrieve:</label>
+                            <input type="range" id="topk-slider" min="1" max="5" value="3">
+                        </div>
+                        <span id="topk-val" class="badge">Top 3</span>
+                    </div>
+
+                    <button id="run-query-btn" class="btn primary-btn">⚡ Execute RAG Search</button>
+
+                    <div class="quick-questions">
+                        <p class="section-label">Try Quick Sample Queries:</p>
+                        <div class="chip-group">
+                            <button class="chip-btn">What is the internet reimbursement limit?</button>
+                            <button class="chip-btn">How many days of paid vacation do employees get?</button>
+                            <button class="chip-btn">What formula is used for Cosine Similarity?</button>
+                            <button class="chip-btn">How does RAG mitigate LLM hallucinations?</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Synthesized Answer -->
+                <div class="card glass-panel highlight-border">
+                    <h2>4. Final Generated Answer</h2>
+                    <div id="answer-container" class="answer-box">
+                        <div class="placeholder-text">Execute a query to see the RAG synthesized answer...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lower Section: Step-by-Step RAG Internal Pipeline Visualizer -->
+            <div class="card glass-panel margin-top">
+                <h2>2 & 3. Vector Similarity Search & Context Augmented Prompt</h2>
+                
+                <div class="pipeline-split">
+                    <!-- Vector Search Scores -->
+                    <div class="pipeline-col">
+                        <h3>🎯 Top-K Retrieved Chunks (Cosine Similarity)</h3>
+                        <div id="retrieved-chunks-container" class="chunks-list">
+                            <div class="placeholder-text">Retrieved text chunks with match percentages will appear here...</div>
+                        </div>
+                    </div>
+
+                    <!-- Augmented Prompt Inspector -->
+                    <div class="pipeline-col">
+                        <h3>📋 Context-Augmented Prompt Sent to LLM</h3>
+                        <pre id="prompt-inspector" class="code-block">Run a query to view the exact prompt constructed with retrieved context...</pre>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Tab 2: Document & Chunk Manager -->
+        <main class="tab-content" id="tab-documents">
+            <div class="grid-2col">
+                <div class="card glass-panel">
+                    <h2>Ingest New Document</h2>
+                    <div class="form-group">
+                        <label for="doc-name">Document Title / Name:</label>
+                        <input type="text" id="doc-name" placeholder="e.g. employee_handbook">
+                    </div>
+                    <div class="form-group">
+                        <label for="doc-content">Document Text Content:</label>
+                        <textarea id="doc-content" rows="10" placeholder="Paste custom text or policy documents here..."></textarea>
+                    </div>
+                    <div class="btn-group">
+                        <button id="ingest-btn" class="btn primary-btn">➕ Ingest & Chunk Document</button>
+                        <button id="reset-btn" class="btn danger-btn">🗑️ Reset Store</button>
+                    </div>
+                </div>
+
+                <div class="card glass-panel">
+                    <h2>All Indexed Vector Chunks</h2>
+                    <div id="all-chunks-container" class="chunks-scroll-list">
+                        <div class="placeholder-text">Loading chunks...</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Tab 3: Interview Guide & Math -->
+        <main class="tab-content" id="tab-guide">
+            <div class="card glass-panel">
+                <h2>🎓 How to Explain RAG in a Technical Interview</h2>
+                <div class="guide-grid">
+                    <div class="guide-card">
+                        <span class="step-num">Step 1</span>
+                        <h3>Chunking</h3>
+                        <p>Splits text into fixed token/char windows with overlap (e.g. 300 chars, 40 overlap). Overlap prevents breaking key context at boundaries.</p>
+                    </div>
+
+                    <div class="guide-card">
+                        <span class="step-num">Step 2</span>
+                        <h3>Embedding</h3>
+                        <p>Transforms text into high-dimensional real vectors where semantic meaning correlates with distance in vector space.</p>
+                    </div>
+
+                    <div class="guide-card">
+                        <span class="step-num">Step 3</span>
+                        <h3>Cosine Similarity Search</h3>
+                        <p>Measures angle between Query Vector (Q) and Chunk Vector (C):</p>
+                        <div class="math-block">
+                            $$\text{Cosine Similarity} = \frac{Q \cdot C}{\|Q\| \|C\|}$$
+                        </div>
+                    </div>
+
+                    <div class="guide-card">
+                        <span class="step-num">Step 4</span>
+                        <h3>Prompt Grounding</h3>
+                        <p>Passes top-K retrieved chunks into the LLM system prompt, forcing the LLM to answer using <em>only</em> provided facts to eliminate hallucinations.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Explainable RAG Model • Clean Code & Visual Inspector for Tech Interviews</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
